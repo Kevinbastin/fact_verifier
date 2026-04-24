@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fact-Verifier | AI-Powered Claim Verification</title>
+    <meta name="description" content="Multi-agent AI system that evaluates claim truthfulness using real-time evidence from authoritative sources.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🔍</span>
+                <h1>Fact-Verifier</h1>
+            </div>
+            <p class="tagline">AI-Powered Multi-Agent Claim Verification</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section glass-card">
+                <h2>Verify a Claim</h2>
+                <form id="verify-form">
+                    <div class="input-group">
+                        <textarea 
+                            id="claim-input" 
+                            placeholder="Enter a claim to verify, e.g., 'The Eiffel Tower is 330 meters tall and located in Paris, France.'"
+                            rows="3"
+                            maxlength="2000"
+                            required
+                        ></textarea>
+                        <span class="char-count"><span id="char-count">0</span>/2000</span>
+                    </div>
+                    <button type="submit" class="verify-btn" id="verify-btn">
+                        <span class="btn-text">Verify Claim</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </form>
+
+                <!-- Example Claims -->
+                <div class="examples">
+                    <p class="examples-label">Try an example:</p>
+                    <div class="example-chips">
+                        <button class="chip" data-claim="The Eiffel Tower is 330 meters tall">Eiffel Tower Height</button>
+                        <button class="chip" data-claim="Python programming language was released in 1991">Python Release Date</button>
+                        <button class="chip" data-claim="Mount Everest is the tallest mountain on Earth">Mount Everest</button>
+                        <button class="chip" data-claim="The Moon orbits Earth approximately every 27 days">Lunar Orbit</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading State -->
+            <section id="loading-section" class="loading-section hidden">
+                <div class="loading-content">
+                    <div class="loading-spinner"></div>
+                    <p class="loading-text">Analyzing claim...</p>
+                    <div class="loading-stages">
+                        <div class="stage" id="stage-1">Decomposing claim</div>
+                        <div class="stage" id="stage-2">Retrieving evidence</div>
+                        <div class="stage" id="stage-3">Analyzing sources</div>
+                        <div class="stage" id="stage-4">Generating verdict</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="results-section hidden">
+                <!-- Verdict Card -->
+                <div class="verdict-card glass-card">
+                    <div class="verdict-header">
+                        <div class="verdict-badge" id="verdict-badge">
+                            <span class="verdict-icon" id="verdict-icon">✓</span>
+                            <span class="verdict-text" id="verdict-text">TRUE</span>
+                        </div>
+                        <div class="score-gauge">
+                            <svg class="score-ring" viewBox="0 0 120 120">
+                                <circle class="score-ring-bg" cx="60" cy="60" r="54" />
+                                <circle class="score-ring-progress" id="score-ring" cx="60" cy="60" r="54" />
+                            </svg>
+                            <div class="score-value">
+                                <span class="score-number" id="score-number">0</span>
+                                <span class="score-label">Truth Score</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="claim-text" id="claim-text"></p>
+                    <p class="summary-text" id="summary-text"></p>
+                    <div class="confidence-bar">
+                        <span class="confidence-label">Confidence:</span>
+                        <div class="confidence-track">
+                            <div class="confidence-fill" id="confidence-fill"></div>
+                        </div>
+                        <span class="confidence-value" id="confidence-value">0%</span>
+                    </div>
+                </div>
+
+                <!-- Key Findings -->
+                <div class="findings-card glass-card" id="findings-card">
+                    <h3>Key Findings</h3>
+                    <ul class="findings-list" id="findings-list"></ul>
+                </div>
+
+                <!-- Evidence Section -->
+                <div class="evidence-card glass-card">
+                    <h3>Evidence Sources</h3>
+                    <div class="source-tabs" id="source-tabs"></div>
+                    <div class="evidence-list" id="evidence-list"></div>
+                </div>
+
+                <!-- Reasoning Chain -->
+                <div class="reasoning-card glass-card">
+                    <h3>Reasoning Chain</h3>
+                    <div class="reasoning-steps" id="reasoning-steps"></div>
+                </div>
+
+                <!-- Meta Info -->
+                <div class="meta-info glass-card">
+                    <span class="meta-item">
+                        <span class="meta-label">Sources Queried:</span>
+                        <span class="meta-value" id="sources-count">0</span>
+                    </span>
+                    <span class="meta-item">
+                        <span class="meta-label">Evidence Found:</span>
+                        <span class="meta-value" id="evidence-count">0</span>
+                    </span>
+                    <span class="meta-item">
+                        <span class="meta-label">Processing Time:</span>
+                        <span class="meta-value" id="processing-time">0ms</span>
+                    </span>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by Multi-Agent AI Pipeline • Wikipedia • WolframAlpha • NewsAPI • Google Knowledge Graph</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
